@@ -1,0 +1,88 @@
+﻿<div class="page-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">🎮</div>
+      <div>
+        <p class="eyebrow">Arcade lounge</p>
+        <h2>GameHub</h2>
+      </div>
+    </div>
+    <a class="ghost-btn" href="#games">Browse games</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Instant fun • no downloads</p>
+      <h1>{{ heroTitle }}</h1>
+      <p class="hero-subtitle">{{ heroSubtitle }}</p>
+      <div class="hero-actions">
+        <button class="primary-btn" (click)="selectGame(featuredGames[0])">Start playing</button>
+        <a class="secondary-btn" href="#games">View featured games</a>
+      </div>
+      <div class="stats">
+        @for (stat of stats; track stat.label) {
+          <div class="stat-card">
+            <strong>{{ stat.value }}</strong>
+            <span>{{ stat.label }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <p class="card-label">Now live</p>
+      <h3>{{ selectedGame.name }}</h3>
+      <p>{{ selectedGame.vibe }}</p>
+      <div class="pill-row">
+        <span class="pill">{{ selectedGame.genre }}</span>
+        <span class="pill">⭐ {{ selectedGame.rating }}</span>
+      </div>
+      <div class="meter">
+        <div class="meter-bar"></div>
+      </div>
+      <p class="status">Ready to jump in • 12 players online</p>
+    </div>
+  </section>
+
+  <section id="games" class="games-section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Curated picks</p>
+        <h2>Pick a game and jump in</h2>
+      </div>
+      <p>Every room is built for quick rounds, bright vibes, and instant excitement.</p>
+    </div>
+
+    <div class="games-grid">
+      @for (game of featuredGames; track game.name) {
+        <article class="game-card" [class.active]="selectedGame.name === game.name">
+          <div class="game-visual" [style.background]="game.accent"></div>
+          <div class="game-content">
+            <div class="game-top">
+              <span class="game-badge">{{ game.badge }}</span>
+              <span class="game-rating">⭐ {{ game.rating }}</span>
+            </div>
+            <h3>{{ game.name }}</h3>
+            <p>{{ game.description }}</p>
+            <button class="play-btn" (click)="selectGame(game)">Play now</button>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="modes-section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Choose your mood</p>
+        <h2>Play your way</h2>
+      </div>
+    </div>
+
+    <div class="modes-list">
+      @for (mode of quickModes; track mode) {
+        <div class="mode-pill">{{ mode }}</div>
+      }
+    </div>
+  </section>
+</div>
